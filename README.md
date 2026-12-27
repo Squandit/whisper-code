@@ -53,6 +53,13 @@ curl -L -o models/ggml-base.en.bin https://huggingface.co/ggerganov/whisper.cpp/
 cargo run --release
 ```
 
+### Progress/roadmap
+[x] Live dictation
+[ ] Turn into rust code
+[ ] Send text directly to the cursor
+[ ] UI/website
+[ ] Cursor navigation by voice
+
 Then, start talking! As the project is in early stages, your words only show up in the terminal.
 
 Any feedback is really appreciated!
