@@ -14,7 +14,7 @@ You need [Rust](https://rustup.rs), plus a few build tools:
 <summary>Arch Linux</summary>
 
 ```sh
-sudo pacman -S --needed base-devel cmake clang alsa-lib
+sudo pacman -S --needed base-devel cmake clang alsa-lib wtype
 ```
 
 </details>

@@ -3,9 +3,10 @@ use std::sync::mpsc;
 use std::thread;
 use whisper_rs::{FullParams, SamplingStrategy, WhisperContext, WhisperContextParameters, WhisperState};
 use whisper_rs::{WhisperVadParams};
+use std::process::Command;
+use std::env::consts;
 
 const MODEL_PATH: &str = "models/ggml-base.en.bin";
-
 fn main() {
     whisper_rs::install_logging_hooks();
     let host = cpal::default_host();
@@ -56,7 +57,7 @@ fn main() {
                     if has_talked == true {
                         let vec = vec_48_to_16(&recording, config.sample_rate(), config.channels() as u32);
                         let speech = vec_to_string(&vec, &mut state);
-                        println!("{speech}");
+                        type_words(speech);
                         has_talked = false;
                     }
                     recording = Vec::new();
@@ -94,4 +95,30 @@ fn vec_48_to_16(sample: &Vec<f32>, sample_rate: u32, channels: u32) -> Vec<f32>{
         new.push(average / division as f32);
     }
     new
+}
+
+fn type_words(string: String) {
+    match consts::OS {
+        "windows" => {
+            eprintln!("Unsupported operating system")
+        }
+        "macos" => {
+            eprintln!("Unsupported operating system")
+        }
+        "linux" => {
+            match Command::new("wtype")
+            .arg(string)
+            .status() {
+                Ok(_) => {
+                    return;
+                }
+                Err(e) => {
+                    eprintln!("Could not execute command! {e}")
+                }
+            }
+        }
+        _ => {
+            eprintln!("Unknown operating system");
+        }
+    }
 }
