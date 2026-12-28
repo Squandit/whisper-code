@@ -5,6 +5,8 @@ use whisper_rs::{FullParams, SamplingStrategy, WhisperContext, WhisperContextPar
 use whisper_rs::{WhisperVadParams};
 use std::process::Command;
 use std::env::consts;
+use serde_json::json;
+use reqwest::blocking::Client;
 
 const MODEL_PATH: &str = "models/ggml-base.en.bin";
 fn main() {
@@ -57,7 +59,8 @@ fn main() {
                     if has_talked == true {
                         let vec = vec_48_to_16(&recording, config.sample_rate(), config.channels() as u32);
                         let speech = vec_to_string(&vec, &mut state);
-                        type_words(speech);
+                        let code = words_to_code(speech);
+                        // type_words(code);
                         has_talked = false;
                     }
                     recording = Vec::new();
@@ -121,4 +124,21 @@ fn type_words(string: String) {
             eprintln!("Unknown operating system");
         }
     }
+}
+
+fn words_to_code(string: String) {
+    let body = json!({
+        "model": "speech-to-rust",
+        "messages": [{"role": "user", "content": string}],
+        "stream": false,
+        "think": false
+    });
+    let reply: serde_json::Value = reqwest::blocking::Client::new()
+        .post("http://localhost:11434/api/chat")
+        .json(&body)
+        .send()
+        .expect("Unable to send request!")
+        .json()
+        .expect("Bad reply");
+    println!("{reply:?}")
 }

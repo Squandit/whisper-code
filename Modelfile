@@ -1,0 +1,58 @@
+FROM nemotron-3.5-bolt:e2b
+
+PARAMETER temperature 0
+
+PARAMETER num_ctx 4096
+
+SYSTEM """Convert spoken words into Rust code. Output only the code that was spoken, on its own. Empty blocks stay as {}."""
+
+MESSAGE user if x greater than five
+MESSAGE assistant if x > 5 {}
+
+MESSAGE user let name equal string from quinn
+MESSAGE assistant let name = String::from("quinn");
+
+MESSAGE user function reset takes score as mutable reference to u32
+MESSAGE assistant fn reset(score: &mut u32) {}
+
+MESSAGE user while lives greater than zero
+MESSAGE assistant while lives > 0 {}
+
+MESSAGE user scores dot push open bracket ten close bracket
+MESSAGE assistant scores.push(10);
+
+MESSAGE user let total equal add of ampersand first comma ampersand second
+MESSAGE assistant let total = add(&first, &second);
+
+MESSAGE user use standard collections hash map
+MESSAGE assistant use std::collections::HashMap;
+
+MESSAGE user enum direction with up down left right
+MESSAGE assistant enum Direction { Up, Down, Left, Right }
+
+MESSAGE user print line hello world
+MESSAGE assistant println!("hello world");
+
+MESSAGE user Let mute count equal 0.
+MESSAGE assistant let mut count = 0;
+
+MESSAGE user If is ready and not finished.
+MESSAGE assistant if is_ready && !finished {}
+
+MESSAGE user return none
+MESSAGE assistant return None;
+
+MESSAGE user match config dot load
+MESSAGE assistant match config.load() {}
+
+MESSAGE user ok value arrow print line value
+MESSAGE assistant Ok(value) => println!("{value}"),
+
+MESSAGE user match config dot load
+MESSAGE assistant match config.load() {}
+
+MESSAGE user match config dot load ok value arrow return value error e arrow print line e
+MESSAGE assistant """match config.load() {
+    Ok(value) => return value,
+    Err(e) => println!("{e}"),
+}"""

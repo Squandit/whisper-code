@@ -1,0 +1,111 @@
+/* the welcome page */
+
+.welcome-text {
+  font-size: clamp(40px, 3.5vw, 120px);
+  font-weight: 500;
+  margin: 0;
+  opacity: 0;
+}
+
+.below-welcome-text {
+  font-size: clamp(20px, 1.8vw, 60px);
+  font-weight: 300;
+  margin: 0;
+  padding: 16px;
+  opacity: 0;
+}
+
+.top-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* From Uiverse.io by karthik092726122003 */
+.styled-wrapper .button {
+  color: var(--text);
+  display: block;
+  position: fixed;
+  width: 76px;
+  height: 76px;
+  margin: 0;
+  overflow: hidden;
+  outline: none;
+  background-color: transparent;
+  cursor: pointer;
+  border: 0;
+  transform: rotate(180deg);
+}
+
+.styled-wrapper {
+  position: fixed;
+  opacity: 0;
+  bottom: 100px;
+  right: 100px;
+}
+
+.styled-wrapper .button:before {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  inset: 7px;
+  color: var(--text);
+  border: 3px solid var(--text); /* Update dynamically for light/dark mode */
+  transition:
+    opacity 0.4s cubic-bezier(0.77, 0, 0.175, 1) 80ms,
+    transform 0.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) 80ms;
+}
+
+.styled-wrapper .button:after {
+  content: "";
+  color: var(--text);
+  position: absolute;
+  border-radius: 50%;
+  inset: 7px;
+  border: 4px solid var(--accent);
+  transform: scale(1.3);
+  transition:
+    opacity 0.4s cubic-bezier(0.165, 0.84, 0.44, 1),
+    transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  opacity: 0;
+}
+
+.styled-wrapper .button:hover:before,
+.styled-wrapper .button:focus:before {
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    opacity 0.4s cubic-bezier(0.165, 0.84, 0.44, 1),
+    transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.styled-wrapper .button:hover:after,
+.styled-wrapper .button:focus:after {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 0.4s cubic-bezier(0.77, 0, 0.175, 1) 80ms,
+    transform 0.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) 80ms;
+}
+
+.styled-wrapper .button-box {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.styled-wrapper .button-elem {
+  display: block;
+  width: 30px;
+  height: 30px;
+  margin: 24px 18px 0 22px;
+  transform: rotate(360deg);
+  fill: #f0eeef;
+}
+
+.styled-wrapper .button:hover .button-box,
+.styled-wrapper .button:focus .button-box {
+  transition: 0.4s;
+  transform: translateX(-69px);
+}
