@@ -56,7 +56,7 @@ cargo run --release
 ### Progress/roadmap
 [x] Live dictation <br>
 [ ] Turn into rust code <br>
-[ ] Send text directly to the cursor <br>
+[x] Send text directly to the cursor <br>
 [ ] UI/website <br>
 [ ] Cursor navigation by voice <br>
 
