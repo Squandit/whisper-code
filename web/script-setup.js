@@ -30,3 +30,24 @@ intro
     .add(".third-row", { opacity: [0, 1], x: [150, 0] }, "-=400")
     .add(".fourth-row", { opacity: [0, 1], x: [150, 0] }, "-=400")
     .add(".styled-wrapper", { opacity: [0, 1], x: [150, 0] }, "+=500");
+
+const { invoke } = window.__TAURI__.core;
+const mic_select = document.querySelector(".mic");
+
+invoke("get_mics").then((mics) => {
+    mic_select.innerHTML = "";
+
+    mics.forEach((mic) => {
+        const option = document.createElement("option");
+        option.textContent = mic;
+        mic_select.append(option);
+    })
+});
+
+const fill = document.querySelector(".mic-test-fill");
+
+function set_level(percent) {
+    fill.style.width = percent + "%";
+}
+
+set_level(80);

@@ -9,7 +9,7 @@
 
 .rows {
   display: flex;
-  width: 600px;
+  width: 680px;
   flex-direction: column;
   gap: 16px;
 }
@@ -40,8 +40,7 @@
 }
 
 .mic-test-bar {
-  width: 35vw;
-  height: 1vh;
+  height: 0.8vh;
   background-color: #eee;
   border-color: var(--line);
   border-width: 1px;
@@ -50,15 +49,18 @@
 }
 
 .mic-test-fill {
-  color: rgb(2, 142, 0);
-  opacity: 0;
+  width: 50%;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 5px;
+  transition: width 0.1s;
 }
 
 .mic-row {
   gap: 12px;
   display: flex;
   flex-direction: column;
-  margin-bottom: 32px;
+  margin-bottom: 0px;
 }
 
 /* From Uiverse.io by Yaya12085 */
