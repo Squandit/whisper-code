@@ -24,3 +24,5 @@ log = "0.4"
 tauri = { version = "2.13.1", features = [] }
 tauri-plugin-log = "2"
 cpal = { version = "0.18.2", features = ["pipewire"] }
+whisper-rs = "0.16.0"
+reqwest = { version = "0.13.5", features = ["blocking", "json"] }

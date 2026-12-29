@@ -4,8 +4,7 @@
   "version": "0.1.0",
   "identifier": "com.tauri.dev",
   "build": {
-    "frontendDist": "../web",
-    "devUrl": "http://127.0.0.1:5500/web/"
+    "frontendDist": "../web"
   },
   "app": {
     "withGlobalTauri": true,
