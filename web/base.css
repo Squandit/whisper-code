@@ -54,6 +54,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 18px;
 }
 
 .status-box {
@@ -66,8 +67,8 @@ body {
 }
 
 .listening {
-  margin-left: 15px;
   font-size: 22px;
+  margin: 0 0 0 15px;
 }
 
 .listen-button {
@@ -160,6 +161,63 @@ body {
   aspect-ratio: 1;
   border-radius: 4px;
   background-color: color-mix(in srgb, var(--accent) calc(var(--level) * 25%), white);
+}
+
+.heat-day-number {
+  font-size: 22px;
+  font-weight: 500;
+  margin: 20px 0px 5px 0px;
+}
+
+.streaks {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin: 10px 50px;
+}
+
+.streaks-label {
+  font-size: 22px;
+  margin-left: -20px;
+}
+
+.stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 24px;
+}
+
+.stat {
+  align-items: baseline;
+  display: flex;
+  gap: 8px;
+}
+
+.stat-number {
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1;
+  margin: 0;
+}
+
+.stat-label {
+  font-size: 16px;
+  color: var(--line);
+  margin: 4px 0 0;
+}
+
+.stat-label-big {
+  font-size: 20px;
+  color: var(--line);
+  margin: 4px 0 0;
+}
+
+.last-two {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  margin-top: 32px;
 }
 
 /* From Uiverse.io by 3bdel3ziz-T */

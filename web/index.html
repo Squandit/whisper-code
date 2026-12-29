@@ -36,7 +36,7 @@
             </label>
         </nav>
         <section class="page" id="home">
-            <p class="hi-text">Hi, user</p>
+            <p class="hi-text">Hi, {}</p>
             <div class="status-box">
                 <div class="top-row">
                     <p class="listening">Not currently listening.</p>
@@ -50,8 +50,30 @@
                 <div class="translations">
                 </div>
                 <div class="insights">
-                    <div class="heatmap">
-                        
+                    <div class="heatmap"></div>
+                    <p class="heat-day-number">You used whisper code on {} of the last 126 days.</p>
+                    <div class="streaks">
+                        <p class="streaks-label">Streaks: </p>
+                        <div class="stat">
+                            <p class="stat-number" id="streak">7</p>
+                            <p class="stat-label">day streak</p>
+                        </div>
+                        <div class="stat">
+                            <p class="stat-number" id="longest">12</p>
+                            <p class="stat-label">longest</p>
+                        </div>
+                    </div>
+                    <div class="last-two">
+                        <div class="stat">
+                            <p class="stat-label-big">You've dictated</p>
+                            <p class="stat-number" id="dictated-count">11</p>
+                            <p class="stat-label-big">words, all time</p>
+                        </div>
+                        <div class="stat">
+                            <p class="stat-label-big">That equates to</p>
+                            <p class="stat-number" id="dictated-count">11</p>
+                            <p class="stat-label-big">lines of code</p>
+                        </div>
                     </div>
                 </div>
             </div>

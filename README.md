@@ -75,7 +75,7 @@ cargo tauri dev
 [x] Live dictation <br>
 [-] Turn into rust code (in progress)<br>
 [x] Send text directly to the cursor <br>
-[-] UI/website (in progress)<br>
+[-] App/website (in progress)<br>
 [ ] Cursor navigation by voice <br>
 
 Then, start talking! As the project is in early stages, your words only show up in the terminal.
