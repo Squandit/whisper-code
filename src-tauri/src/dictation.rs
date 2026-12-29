@@ -8,9 +8,11 @@ use whisper_rs::WhisperVadParams;
 use whisper_rs::{
     FullParams, SamplingStrategy, WhisperContext, WhisperContextParameters, WhisperState,
 };
+use serde_json;
 
-const MODEL_PATH: &str = "models/ggml-base.en.bin";
-fn main() {
+const MODEL_PATH: &str = "../models/ggml-base.en.bin";
+
+pub fn start() {
     whisper_rs::install_logging_hooks();
     let host = cpal::default_host();
     let microphone = host
@@ -64,7 +66,7 @@ fn main() {
                         );
                         let speech = vec_to_string(&vec, &mut state);
                         let code = words_to_code(speech);
-                        // type_words(code);
+                        type_words(code);
                         has_talked = false;
                     }
                     recording = Vec::new();
@@ -126,7 +128,7 @@ fn type_words(string: String) {
     }
 }
 
-fn words_to_code(string: String) {
+fn words_to_code(string: String) -> String {
     let body = json!({
         "model": "speech-to-rust",
         "messages": [{"role": "user", "content": string}],
@@ -141,4 +143,8 @@ fn words_to_code(string: String) {
         .json()
         .expect("Bad reply");
     println!("{reply:?}");
+
+    let code = reply["message"].as_str().expect("No reply message");
+    println!("{code}");
+    code.to_string()
 }

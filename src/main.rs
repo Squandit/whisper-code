@@ -1,12 +1,13 @@
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
+use serde_json::json;
+use std::env::consts;
+use std::process::Command;
 use std::sync::mpsc;
 use std::thread;
-use whisper_rs::{FullParams, SamplingStrategy, WhisperContext, WhisperContextParameters, WhisperState};
-use whisper_rs::{WhisperVadParams};
-use std::process::Command;
-use std::env::consts;
-use serde_json::json;
-use reqwest::blocking::Client;
+use whisper_rs::WhisperVadParams;
+use whisper_rs::{
+    FullParams, SamplingStrategy, WhisperContext, WhisperContextParameters, WhisperState,
+};
 
 const MODEL_PATH: &str = "models/ggml-base.en.bin";
 fn main() {
@@ -19,9 +20,8 @@ fn main() {
     println!("{config:?}");
 
     let context = WhisperContext::new_with_params(MODEL_PATH, WhisperContextParameters::default())
-    .expect("Unable to create context!");
-    let mut state = WhisperContext::create_state(&context)
-    .expect("Unable to create state!");
+        .expect("Unable to create context!");
+    let mut state = WhisperContext::create_state(&context).expect("Unable to create state!");
 
     let mut vad_params = WhisperVadParams::new();
     vad_params.set_threshold(0.05);
@@ -57,7 +57,11 @@ fn main() {
                 }
                 if pauses >= 47 {
                     if has_talked == true {
-                        let vec = vec_48_to_16(&recording, config.sample_rate(), config.channels() as u32);
+                        let vec = vec_48_to_16(
+                            &recording,
+                            config.sample_rate(),
+                            config.channels() as u32,
+                        );
                         let speech = vec_to_string(&vec, &mut state);
                         let code = words_to_code(speech);
                         // type_words(code);
@@ -75,8 +79,8 @@ fn main() {
 }
 
 fn vec_to_string(vec: &Vec<f32>, state: &mut WhisperState) -> String {
-    let mut sentence: String = String::new();  
-    let params = FullParams::new(SamplingStrategy::Greedy { best_of: 1 });  
+    let mut sentence: String = String::new();
+    let params = FullParams::new(SamplingStrategy::Greedy { best_of: 1 });
     match state.full(params, &vec) {
         Ok(_) => {
             for word in state.as_iter() {
@@ -90,7 +94,7 @@ fn vec_to_string(vec: &Vec<f32>, state: &mut WhisperState) -> String {
     sentence
 }
 
-fn vec_48_to_16(sample: &Vec<f32>, sample_rate: u32, channels: u32) -> Vec<f32>{
+fn vec_48_to_16(sample: &Vec<f32>, sample_rate: u32, channels: u32) -> Vec<f32> {
     let mut new: Vec<f32> = Vec::new();
     let division = sample_rate / 16000 * channels;
     for vec in sample.chunks_exact(division as usize) {
@@ -108,18 +112,14 @@ fn type_words(string: String) {
         "macos" => {
             eprintln!("Unsupported operating system")
         }
-        "linux" => {
-            match Command::new("wtype")
-            .arg(string)
-            .status() {
-                Ok(_) => {
-                    return;
-                }
-                Err(e) => {
-                    eprintln!("Could not execute command! {e}")
-                }
+        "linux" => match Command::new("wtype").arg(string).status() {
+            Ok(_) => {
+                return;
             }
-        }
+            Err(e) => {
+                eprintln!("Could not execute command! {e}")
+            }
+        },
         _ => {
             eprintln!("Unknown operating system");
         }
@@ -140,5 +140,5 @@ fn words_to_code(string: String) {
         .expect("Unable to send request!")
         .json()
         .expect("Bad reply");
-    println!("{reply:?}")
+    println!("{reply:?}");
 }

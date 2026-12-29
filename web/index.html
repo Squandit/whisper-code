@@ -1,17 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>whisper-code</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,100..900,0..100;1,9..144,100..900,0..100&display=swap"
+        rel="stylesheet" />
     <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="boxicons/css/boxicons.min.css">
 </head>
+
 <body>
     <div class="bg">
-        <div class="controls">
-            <p></p>
-        </div>
+        <!-- From Uiverse.io by 3bdel3ziz-T -->
+        <nav class="sidebar">
+            <label class="item">
+                <input type="radio" checked name="path" aria-label="Dashboard" />
+                <i class="bx bx-home"></i>
+            </label>
+            <label class="item">
+                <input type="radio" name="path" aria-label="Profile" />
+                <i class="bx bx-history"></i>
+            </label>
+            <label class="item">
+                <input type="radio" name="path" aria-label="Messages" />
+                <i class="bx bx-book-open"></i>
+            </label>
+            <label class="item">
+                <input type="radio" name="path" aria-label="Settings" />
+                <i class="bx bx-cog"></i>
+            </label>
+        </nav>
+        <section class="page" id="home">
+            <p class="hi-text">Hi, user</p>
+            <div class="status-box">
+                <div class="top-row">
+                    <p class="listening">Not currently listening.</p>
+                    <button class="listen-button">Enable voice dictation</button>
+                </div>
+                <div class="mic-test-bar">
+                    <div class="mic-test-fill"></div>
+                </div>
+            </div>
+            <div class="bottom-section">
+                <div class="translations">
+                </div>
+                <div class="insights">
+                    <div class="heatmap">
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="page" id="history">
+
+        </section>
+        <section class="page" id="words">
+
+        </section>
+        <section class="page" id="settings">
+
+        </section>
     </div>
     <script src="script.js"></script>
 </body>
+
 </html>

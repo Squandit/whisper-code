@@ -58,7 +58,13 @@ fn get_input_volume(app: AppHandle, mic: String) {
 
 
 #[tauri::command]
-fn set_preferences(dictation: String, speech: String, microphone_mode: String, microphone: String, app: AppHandle) {
+fn set_preferences(
+    dictation: String, 
+    speech: String, 
+    microphone_mode: String, 
+    microphone: String, 
+    app: AppHandle,
+    name: String) {
     let folder = app.path().config_dir().expect("no config folder").join("whisper-code");
     fs::create_dir_all(&folder).expect("couldn't make folder");
     let file = folder.join("settings.json");
@@ -67,7 +73,8 @@ fn set_preferences(dictation: String, speech: String, microphone_mode: String, m
         "dictation_mode": dictation,
         "speech_mode": speech,
         "microphone_mode": microphone_mode,
-        "microphone_select": microphone
+        "microphone_select": microphone,
+        "name": name
     }).to_string();
 
     fs::write(file, settings).expect("Unable to write to settings file!");
