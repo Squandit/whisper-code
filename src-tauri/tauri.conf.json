@@ -11,9 +11,9 @@
     "windows": [
       {
         "title": "whisper-code",
-        "width": 1200,
-        "height": 800,
-        "resizable": true,
+        "width": 1290,
+        "height": 860,
+        "resizable": false,
         "fullscreen": false,
         "url": "onboarding.html"
       }

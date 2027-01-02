@@ -16,77 +16,49 @@
 
 <body>
     <div class="bg">
-        <!-- From Uiverse.io by 3bdel3ziz-T -->
-        <nav class="sidebar">
-            <label class="item">
-                <input type="radio" checked name="path" aria-label="Dashboard" />
-                <i class="bx bx-home"></i>
-            </label>
-            <label class="item">
-                <input type="radio" name="path" aria-label="Profile" />
-                <i class="bx bx-history"></i>
-            </label>
-            <label class="item">
-                <input type="radio" name="path" aria-label="Messages" />
-                <i class="bx bx-book-open"></i>
-            </label>
-            <label class="item">
-                <input type="radio" name="path" aria-label="Settings" />
+        <div class="left">
+
+        </div>
+        <div class="right">
+            <div class="first-row">
+                <p class="whisper-code">whisper-code</p>
                 <i class="bx bx-cog"></i>
-            </label>
-        </nav>
-        <section class="page" id="home">
-            <p class="hi-text">Hi, {}</p>
-            <div class="status-box">
-                <div class="top-row">
-                    <p class="listening">Not currently listening.</p>
-                    <button class="listen-button">Enable voice dictation</button>
+            </div>
+            <p class="listening">Not listening</p>
+            <div class="mic-bar"></div>
+            <button class="listen">Start listening 
+                <p class="small-listen">Super + D</p>
+            </button>
+            <div class="mode-select">
+                <!-- From Uiverse.io by Yaya12085 -->
+                <div class="radio-inputs-base">
+                    <label class="radio-base">
+                        <input type="radio" name="dictation-mode" value="dictation">
+                        <span class="name-base">Just words</span>
+                    </label>
+                    <label class="radio-base">
+                        <input type="radio" name="dictation-mode" value="code" checked>
+                        <span class="name-base">Rust code</span>
+                    </label>
                 </div>
-                <div class="mic-test-bar">
-                    <div class="mic-test-fill"></div>
+                <!-- end of uiverse component -->
+            </div>
+            <div class="heatmap"></div>
+            <div class="stat-rows">
+                <div class="first-stat-row">
+                    <p class="days-label">Days in a row (best 12)</p>
+                    <p class="days-value">7</p>
+                </div>
+                <div class="second-stat-row">
+                    <p class="words-label">Words spoken</p>
+                    <p class="words-value">4,218</p>
+                </div>
+                <div class="third-stat-row">
+                    <p class="time-label">Time saved</p>
+                    <p class="time-value">7h 18m</p>
                 </div>
             </div>
-            <div class="bottom-section">
-                <div class="translations">
-                </div>
-                <div class="insights">
-                    <div class="heatmap"></div>
-                    <p class="heat-day-number">You used whisper code on {} of the last 126 days.</p>
-                    <div class="streaks">
-                        <p class="streaks-label">Streaks: </p>
-                        <div class="stat">
-                            <p class="stat-number" id="streak">7</p>
-                            <p class="stat-label">day streak</p>
-                        </div>
-                        <div class="stat">
-                            <p class="stat-number" id="longest">12</p>
-                            <p class="stat-label">longest</p>
-                        </div>
-                    </div>
-                    <div class="last-two">
-                        <div class="stat">
-                            <p class="stat-label-big">You've dictated</p>
-                            <p class="stat-number" id="dictated-count">11</p>
-                            <p class="stat-label-big">words, all time</p>
-                        </div>
-                        <div class="stat">
-                            <p class="stat-label-big">That equates to</p>
-                            <p class="stat-number" id="dictated-count">11</p>
-                            <p class="stat-label-big">lines of code</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section class="page" id="history">
-
-        </section>
-        <section class="page" id="words">
-
-        </section>
-        <section class="page" id="settings">
-
-        </section>
+        </div>
     </div>
     <script src="script.js"></script>
 </body>
